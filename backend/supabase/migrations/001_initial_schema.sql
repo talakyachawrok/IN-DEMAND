@@ -47,24 +47,38 @@ CREATE TABLE IF NOT EXISTS public.admin_users (
 
 -- Security-definer helper for RLS admin checks (avoids infinite recursion)
 CREATE OR REPLACE FUNCTION public.is_admin()
-RETURNS BOOLEAN AS $$
+RETURNS BOOLEAN
+LANGUAGE sql
+SECURITY DEFINER
+STABLE
+SET search_path = public
+AS $$
   SELECT EXISTS (
     SELECT 1 FROM public.admin_users
     WHERE user_id = auth.uid() AND is_active = TRUE
   );
-$$ LANGUAGE sql SECURITY DEFINER STABLE;
+$$;
 
 CREATE OR REPLACE FUNCTION public.is_super_admin()
-RETURNS BOOLEAN AS $$
+RETURNS BOOLEAN
+LANGUAGE sql
+SECURITY DEFINER
+STABLE
+SET search_path = public
+AS $$
   SELECT EXISTS (
     SELECT 1 FROM public.admin_users
     WHERE user_id = auth.uid() AND role = 'super_admin' AND is_active = TRUE
   );
-$$ LANGUAGE sql SECURITY DEFINER STABLE;
+$$;
 
 -- Automatically create customer_profile when a new Supabase auth user signs up
 CREATE OR REPLACE FUNCTION public.handle_new_user()
-RETURNS TRIGGER AS $$
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
 BEGIN
   INSERT INTO public.customer_profiles (id, email, full_name, email_verified)
   VALUES (
@@ -76,7 +90,7 @@ BEGIN
   ON CONFLICT (id) DO NOTHING;
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$;
 
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created

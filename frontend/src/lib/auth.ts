@@ -23,26 +23,60 @@ export async function getCurrentUser() {
   };
 }
 
-export async function getCurrentAdmin() {
+export interface AdminCheckResult {
+  admin: {
+    userId: string;
+    email: string;
+    fullName?: string;
+    role: 'super_admin' | 'manager' | 'support';
+  } | null;
+  tableMissing: boolean;
+  dbError: string | null;
+}
+
+export async function checkCurrentAdmin(): Promise<AdminCheckResult> {
   const supabase = await createServerSupabaseClient();
-  if (!supabase) return null;
+  if (!supabase) return { admin: null, tableMissing: false, dbError: 'Supabase not configured.' };
+
   const {
     data: { user },
-    error,
+    error: authError,
   } = await supabase.auth.getUser();
-  if (error || !user || !user.email) return null;
+  if (authError || !user || !user.email) {
+    return { admin: null, tableMissing: false, dbError: null };
+  }
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from('admin_users')
     .select('role, is_active, full_name')
     .eq('user_id', user.id)
     .maybeSingle();
 
-  if (!data || !data.is_active) return null;
+  if (error) {
+    return {
+      admin: null,
+      tableMissing: error.code === 'PGRST205',
+      dbError: `${error.code || 'DB_ERROR'}: ${error.message}`,
+    };
+  }
+
+  if (!data || !data.is_active) {
+    return { admin: null, tableMissing: false, dbError: null };
+  }
+
   return {
-    userId: user.id,
-    email: user.email,
-    fullName: data.full_name || (user.user_metadata?.full_name as string) || undefined,
-    role: data.role as 'super_admin' | 'manager' | 'support',
+    admin: {
+      userId: user.id,
+      email: user.email,
+      fullName: data.full_name || (user.user_metadata?.full_name as string) || undefined,
+      role: data.role as 'super_admin' | 'manager' | 'support',
+    },
+    tableMissing: false,
+    dbError: null,
   };
+}
+
+export async function getCurrentAdmin() {
+  const result = await checkCurrentAdmin();
+  return result.admin;
 }
