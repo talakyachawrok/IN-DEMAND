@@ -100,10 +100,11 @@ export function HomepageClient({
           alt="Curated minimalist lifestyle objects in sunlit architectural interior"
           fill
           priority
+          quality={90}
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-[72%_center] md:object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent md:bg-gradient-to-t md:from-black/55 md:via-black/15 md:to-transparent" />
 
         <div className="container-app relative z-10 pb-14 pt-32 sm:pb-20 lg:pb-24">
           <motion.div
