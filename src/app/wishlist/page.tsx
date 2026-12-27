@@ -3,10 +3,10 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Heart } from 'lucide-react';
-import { StoreShell } from '@/components/layout/StoreShell';
-import { useStore } from '@/components/providers/StoreProvider';
+import { StoreShell } from '@/frontend/components/layout/StoreShell';
+import { useStore } from '@/frontend/components/providers/StoreProvider';
 import { Product } from '@/types';
-import { ProductCard } from '@/components/store/ProductCard';
+import { ProductCard } from '@/frontend/components/store/ProductCard';
 
 export default function WishlistPage() {
   const { wishlistIds } = useStore();

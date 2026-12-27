@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
-import { StoreProvider } from '@/components/providers/StoreProvider';
+import { StoreProvider } from '@/frontend/components/providers/StoreProvider';
 import { BRAND } from '@/lib/constants';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });

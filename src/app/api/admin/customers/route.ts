@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/auth';
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
+import { requireAdmin } from '@/backend/security/auth';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
 
 export const dynamic = 'force-dynamic';
 

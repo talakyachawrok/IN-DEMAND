@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/auth';
-import { cjImportSchema } from '@/lib/validation';
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
+import { requireAdmin } from '@/backend/security/auth';
+import { cjImportSchema } from '@/backend/security/validation';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
 import { slugify } from '@/lib/utils';
-import { writeAuditLog } from '@/lib/audit';
+import { writeAuditLog } from '@/backend/services/audit';
 
 export async function POST(request: NextRequest) {
   const auth = await requireAdmin();

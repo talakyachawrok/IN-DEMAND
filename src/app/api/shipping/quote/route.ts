@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { cjCalculateFreight, isCJReady } from '@/lib/cj/client';
-import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
+import { cjCalculateFreight, isCJReady } from '@/backend/cj/client';
+import { checkRateLimit, getClientIp } from '@/backend/security/rate-limit';
 
 export async function POST(request: NextRequest) {
   const rl = checkRateLimit(`shipquote:${getClientIp(request)}`, 20, 60_000);

@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/auth';
-import { submitOrderToCJ } from '@/lib/fulfillment';
-import { cjGetOrderDetail, cjGetTrackInfo, isCJReady } from '@/lib/cj/client';
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
-import { sendShipmentEmail } from '@/lib/email/client';
+import { requireAdmin } from '@/backend/security/auth';
+import { submitOrderToCJ } from '@/backend/services/fulfillment';
+import { cjGetOrderDetail, cjGetTrackInfo, isCJReady } from '@/backend/cj/client';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
+import { sendShipmentEmail } from '@/backend/email/client';
 
 export async function POST(request: NextRequest, context: { params: { id: string } }) {
   const auth = await requireAdmin();

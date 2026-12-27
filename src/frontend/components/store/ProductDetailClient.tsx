@@ -16,7 +16,7 @@ import {
   Plus,
 } from 'lucide-react';
 import { Product, Review } from '@/types';
-import { useStore } from '@/components/providers/StoreProvider';
+import { useStore } from '@/frontend/components/providers/StoreProvider';
 import { ProductCard } from './ProductCard';
 
 export function ProductDetailClient({

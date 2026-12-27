@@ -4,8 +4,8 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Minus, Plus, Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
-import { StoreShell } from '@/components/layout/StoreShell';
-import { useStore } from '@/components/providers/StoreProvider';
+import { StoreShell } from '@/frontend/components/layout/StoreShell';
+import { useStore } from '@/frontend/components/providers/StoreProvider';
 
 export default function CartPage() {
   const { cart, cartSubtotalUsd, formatPrice, updateCartQty, removeFromCart } = useStore();

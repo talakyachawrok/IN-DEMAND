@@ -23,8 +23,8 @@ import {
 } from 'lucide-react';
 import { BRAND } from '@/lib/constants';
 import { Category, Product } from '@/types';
-import { ProductCard } from '@/components/store/ProductCard';
-import { EmptyCatalogState } from '@/components/store/EmptyCatalogState';
+import { ProductCard } from '@/frontend/components/store/ProductCard';
+import { EmptyCatalogState } from '@/frontend/components/store/EmptyCatalogState';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   Cpu, Home, Watch, Sparkles, Dumbbell, Car, Plane, Zap, Flame, PackagePlus,

@@ -2,9 +2,9 @@ import React from 'react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ShieldAlert } from 'lucide-react';
-import { AdminShell } from '@/components/admin/AdminShell';
-import { getCurrentAdmin, getCurrentUser } from '@/lib/auth';
-import { isSupabaseConfigured } from '@/lib/env';
+import { AdminShell } from '@/frontend/components/admin/AdminShell';
+import { getCurrentAdmin, getCurrentUser } from '@/backend/security/auth';
+import { isSupabaseConfigured } from '@/backend/config/env';
 
 export const dynamic = 'force-dynamic';
 

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getIntegrationStatus } from '@/lib/env';
+import { getIntegrationStatus } from '@/backend/config/env';
 
 export const dynamic = 'force-dynamic';
 

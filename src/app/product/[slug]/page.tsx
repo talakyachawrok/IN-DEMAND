@@ -1,9 +1,9 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { StoreShell } from '@/components/layout/StoreShell';
-import { ProductDetailClient } from '@/components/store/ProductDetailClient';
-import { getApprovedReviews, getProductBySlug, getRelatedProducts } from '@/lib/catalog';
+import { StoreShell } from '@/frontend/components/layout/StoreShell';
+import { ProductDetailClient } from '@/frontend/components/store/ProductDetailClient';
+import { getApprovedReviews, getProductBySlug, getRelatedProducts } from '@/backend/services/catalog';
 
 export const dynamic = 'force-dynamic';
 

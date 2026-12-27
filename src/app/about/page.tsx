@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { StoreShell } from '@/components/layout/StoreShell';
+import { StoreShell } from '@/frontend/components/layout/StoreShell';
 import { BRAND } from '@/lib/constants';
 import { Globe, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 

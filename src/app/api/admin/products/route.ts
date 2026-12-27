@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/auth';
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
-import { productCreateSchema } from '@/lib/validation';
+import { requireAdmin } from '@/backend/security/auth';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
+import { productCreateSchema } from '@/backend/security/validation';
 import { slugify } from '@/lib/utils';
-import { writeAuditLog } from '@/lib/audit';
+import { writeAuditLog } from '@/backend/services/audit';
 
 export const dynamic = 'force-dynamic';
 

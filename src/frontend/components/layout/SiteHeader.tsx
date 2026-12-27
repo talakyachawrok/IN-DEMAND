@@ -13,7 +13,7 @@ import {
   Globe,
 } from 'lucide-react';
 import { BRAND, DEFAULT_CATEGORIES, SUPPORTED_CURRENCIES } from '@/lib/constants';
-import { useStore } from '@/components/providers/StoreProvider';
+import { useStore } from '@/frontend/components/providers/StoreProvider';
 import { useRouter } from 'next/navigation';
 import { CartDrawer } from './CartDrawer';
 

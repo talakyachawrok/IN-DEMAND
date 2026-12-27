@@ -1,10 +1,10 @@
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
 import {
   cjCalculateFreight,
   cjCreateOrderV2,
   isCJReady,
-} from '@/lib/cj/client';
-import { createAdminNotification, writeAuditLog } from '@/lib/audit';
+} from '@/backend/cj/client';
+import { createAdminNotification, writeAuditLog } from '@/backend/services/audit';
 import { ShippingAddress } from '@/types';
 
 export interface FulfillmentResult {

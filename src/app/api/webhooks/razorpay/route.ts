@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { verifyRazorpayWebhookSignature } from '@/lib/payments/razorpay';
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
-import { createAdminNotification, writeAuditLog } from '@/lib/audit';
-import { sendOrderConfirmedEmail } from '@/lib/email/client';
-import { submitOrderToCJ } from '@/lib/fulfillment';
+import { verifyRazorpayWebhookSignature } from '@/backend/payments/razorpay';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
+import { createAdminNotification, writeAuditLog } from '@/backend/services/audit';
+import { sendOrderConfirmedEmail } from '@/backend/email/client';
+import { submitOrderToCJ } from '@/backend/services/fulfillment';
 import { formatMoney } from '@/lib/currency';
 
 export const dynamic = 'force-dynamic';

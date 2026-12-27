@@ -4,6 +4,15 @@
 
 Complete, production-ready international dropshipping platform built with **Next.js 14 (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lucide Icons**, **Recharts**, **Supabase PostgreSQL/Auth/Storage**, **CJdropshipping Official API 2.0**, and a configurable **Razorpay International / PayPal Cross-Border** payment architecture.
 
+## Project Separation (Frontend & Backend)
+
+The codebase is cleanly separated into dedicated frontend and backend modules while keeping single-click Vercel deployment intact:
+
+- **Frontend:** [`src/frontend/`](src/frontend/) ([`FRONTEND.md`](FRONTEND.md)) — UI components, layouts, providers, storefront & admin clients.
+- **Backend:** [`src/backend/`](src/backend/) ([`BACKEND.md`](BACKEND.md)) — server-only services, CJdropshipping API 2.0 client, payment gateways, webhooks, auth/RBAC, validation, email & Supabase server clients.
+- **Shared utilities:** `src/lib/` — constants, multi-currency helpers, pricing calculator formula, browser Supabase client.
+- **Routing:** `src/app/` — Next.js App Router pages & `/api/*` endpoints.
+
 ---
 
 ## 1. Quick Start

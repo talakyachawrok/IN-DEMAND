@@ -1,4 +1,4 @@
-import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { createServerSupabaseClient } from '@/backend/supabase/server';
 import { DEFAULT_CATEGORIES } from '@/lib/constants';
 import { Category, Product, Review } from '@/types';
 

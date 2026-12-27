@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
-import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
+import { checkRateLimit, getClientIp } from '@/backend/security/rate-limit';
 
 export async function POST(request: NextRequest) {
   const rl = checkRateLimit(`coupon:${getClientIp(request)}`, 20, 60_000);

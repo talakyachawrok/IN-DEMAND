@@ -4,7 +4,7 @@ import React, { useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Lock, AlertCircle } from 'lucide-react';
-import { StoreShell } from '@/components/layout/StoreShell';
+import { StoreShell } from '@/frontend/components/layout/StoreShell';
 import { createClient } from '@/lib/supabase/client';
 
 function LoginInner() {

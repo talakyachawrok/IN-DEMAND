@@ -3,8 +3,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Lock, AlertCircle, Tag, CreditCard } from 'lucide-react';
-import { StoreShell } from '@/components/layout/StoreShell';
-import { useStore } from '@/components/providers/StoreProvider';
+import { StoreShell } from '@/frontend/components/layout/StoreShell';
+import { useStore } from '@/frontend/components/providers/StoreProvider';
 import { TARGET_COUNTRIES } from '@/lib/constants';
 
 export default function CheckoutPage() {

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/auth';
-import { cjCalculateFreight, isCJReady } from '@/lib/cj/client';
+import { requireAdmin } from '@/backend/security/auth';
+import { cjCalculateFreight, isCJReady } from '@/backend/cj/client';
 
 export async function POST(request: NextRequest) {
   const auth = await requireAdmin();

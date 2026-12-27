@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { contactTicketSchema } from '@/lib/validation';
-import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
+import { contactTicketSchema } from '@/backend/security/validation';
+import { checkRateLimit, getClientIp } from '@/backend/security/rate-limit';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
 import { generateTicketNumber } from '@/lib/utils';
-import { getCurrentUser } from '@/lib/auth';
-import { sendTransactionalEmail } from '@/lib/email/client';
-import { createAdminNotification } from '@/lib/audit';
+import { getCurrentUser } from '@/backend/security/auth';
+import { sendTransactionalEmail } from '@/backend/email/client';
+import { createAdminNotification } from '@/backend/services/audit';
 
 export async function POST(request: NextRequest) {
   const rl = checkRateLimit(`contact:${getClientIp(request)}`, 5, 60_000);

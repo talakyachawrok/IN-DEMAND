@@ -1,4 +1,4 @@
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
 
 export interface AuditLogInput {
   actorUserId?: string | null;

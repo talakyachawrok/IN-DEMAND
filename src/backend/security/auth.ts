@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
+import { createServerSupabaseClient } from '@/backend/supabase/server';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
 
 export interface AuthSession {
   userId: string;

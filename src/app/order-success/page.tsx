@@ -4,8 +4,8 @@ import React, { useEffect, useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { CheckCircle2, Clock, AlertCircle } from 'lucide-react';
-import { StoreShell } from '@/components/layout/StoreShell';
-import { useStore } from '@/components/providers/StoreProvider';
+import { StoreShell } from '@/frontend/components/layout/StoreShell';
+import { useStore } from '@/frontend/components/providers/StoreProvider';
 
 function OrderSuccessInner() {
   const sp = useSearchParams();

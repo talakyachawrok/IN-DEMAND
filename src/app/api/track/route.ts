@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { trackOrderSchema } from '@/lib/validation';
-import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
-import { cjGetTrackInfo, isCJReady } from '@/lib/cj/client';
+import { trackOrderSchema } from '@/backend/security/validation';
+import { checkRateLimit, getClientIp } from '@/backend/security/rate-limit';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
+import { cjGetTrackInfo, isCJReady } from '@/backend/cj/client';
 
 export async function POST(request: NextRequest) {
   const ip = getClientIp(request);

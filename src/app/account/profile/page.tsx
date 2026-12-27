@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { StoreShell } from '@/components/layout/StoreShell';
+import { StoreShell } from '@/frontend/components/layout/StoreShell';
 import { createClient } from '@/lib/supabase/client';
 import { SUPPORTED_CURRENCIES } from '@/lib/constants';
 

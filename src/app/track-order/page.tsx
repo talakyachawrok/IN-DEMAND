@@ -3,7 +3,7 @@
 import React, { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Search, Truck, Package, MapPin, AlertCircle } from 'lucide-react';
-import { StoreShell } from '@/components/layout/StoreShell';
+import { StoreShell } from '@/frontend/components/layout/StoreShell';
 import { ORDER_STATUS_META } from '@/lib/constants';
 import { formatDateTime } from '@/lib/utils';
 import { OrderStatus } from '@/types';

@@ -1,9 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import { StoreShell } from '@/components/layout/StoreShell';
-import { getCurrentUser } from '@/lib/auth';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { StoreShell } from '@/frontend/components/layout/StoreShell';
+import { getCurrentUser } from '@/backend/security/auth';
+import { createServerSupabaseClient } from '@/backend/supabase/server';
 import { formatMoney } from '@/lib/currency';
 import { formatDate } from '@/lib/utils';
 import { ORDER_STATUS_META } from '@/lib/constants';

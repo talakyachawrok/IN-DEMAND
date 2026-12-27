@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { capturePayPalOrder } from '@/lib/payments/paypal';
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
-import { sendOrderConfirmedEmail } from '@/lib/email/client';
+import { capturePayPalOrder } from '@/backend/payments/paypal';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
+import { sendOrderConfirmedEmail } from '@/backend/email/client';
 import { formatMoney } from '@/lib/currency';
-import { submitOrderToCJ } from '@/lib/fulfillment';
+import { submitOrderToCJ } from '@/backend/services/fulfillment';
 
 /**
  * Server-side PayPal capture verification.

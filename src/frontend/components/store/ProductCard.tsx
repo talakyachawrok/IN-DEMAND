@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Heart, ShoppingBag, Star } from 'lucide-react';
 import { Product } from '@/types';
-import { useStore } from '@/components/providers/StoreProvider';
+import { useStore } from '@/frontend/components/providers/StoreProvider';
 
 export function ProductCard({ product }: { product: Product }) {
   const { formatPrice, addToCart, toggleWishlist, isWishlisted } = useStore();

@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Mail, Send, CheckCircle2, AlertCircle } from 'lucide-react';
-import { StoreShell } from '@/components/layout/StoreShell';
+import { StoreShell } from '@/frontend/components/layout/StoreShell';
 import { BRAND } from '@/lib/constants';
 
 export default function ContactPage() {

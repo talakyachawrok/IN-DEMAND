@@ -1,7 +1,7 @@
 import React from 'react';
-import { StoreShell } from '@/components/layout/StoreShell';
-import { ProductListingClient } from '@/components/store/ProductListingClient';
-import { getCategories, getPublishedProducts } from '@/lib/catalog';
+import { StoreShell } from '@/frontend/components/layout/StoreShell';
+import { ProductListingClient } from '@/frontend/components/store/ProductListingClient';
+import { getCategories, getPublishedProducts } from '@/backend/services/catalog';
 
 export const dynamic = 'force-dynamic';
 

@@ -1,4 +1,4 @@
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
 
 /**
  * Official CJdropshipping API 2.0 Client

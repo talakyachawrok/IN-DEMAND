@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { StoreShell } from '@/components/layout/StoreShell';
+import { StoreShell } from '@/frontend/components/layout/StoreShell';
 import { STORE_FAQS } from '@/lib/constants';
 
 export default function FaqPage() {

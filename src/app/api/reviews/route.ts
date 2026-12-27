@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { reviewSubmitSchema } from '@/lib/validation';
-import { requireUser } from '@/lib/auth';
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
+import { reviewSubmitSchema } from '@/backend/security/validation';
+import { requireUser } from '@/backend/security/auth';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
 
 export async function POST(request: NextRequest) {
   const auth = await requireUser();

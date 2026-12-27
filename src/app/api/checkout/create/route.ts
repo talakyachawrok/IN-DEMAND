@@ -1,21 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { checkoutCreateSchema } from '@/lib/validation';
-import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
-import { getCurrentUser } from '@/lib/auth';
+import { checkoutCreateSchema } from '@/backend/security/validation';
+import { checkRateLimit, getClientIp } from '@/backend/security/rate-limit';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
+import { getCurrentUser } from '@/backend/security/auth';
 import { generateOrderNumber } from '@/lib/utils';
 import { convertFromUSD, getLiveExchangeRates } from '@/lib/currency';
 import {
   createRazorpayOrder,
   estimateRazorpayFee,
   getRazorpaySettlementCurrency,
-} from '@/lib/payments/razorpay';
+} from '@/backend/payments/razorpay';
 import {
   createPayPalOrder,
   estimatePayPalFee,
   getPayPalSettlementCurrency,
-} from '@/lib/payments/paypal';
-import { isPayPalConfigured, isRazorpayConfigured } from '@/lib/env';
+} from '@/backend/payments/paypal';
+import { isPayPalConfigured, isRazorpayConfigured } from '@/backend/config/env';
 import { CurrencyCode } from '@/types';
 
 /**

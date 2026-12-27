@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getPublishedProducts } from '@/lib/catalog';
+import { getPublishedProducts } from '@/backend/services/catalog';
 
 export const dynamic = 'force-dynamic';
 

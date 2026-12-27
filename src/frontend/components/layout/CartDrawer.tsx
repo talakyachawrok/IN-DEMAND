@@ -4,7 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
-import { useStore } from '@/components/providers/StoreProvider';
+import { useStore } from '@/frontend/components/providers/StoreProvider';
 
 export function CartDrawer() {
   const {

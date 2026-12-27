@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/auth';
-import { createAdminSupabaseClient } from '@/lib/supabase/admin';
-import { refundSchema } from '@/lib/validation';
-import { refundRazorpayPayment } from '@/lib/payments/razorpay';
-import { refundPayPalCapture } from '@/lib/payments/paypal';
-import { writeAuditLog } from '@/lib/audit';
-import { sendRefundEmail } from '@/lib/email/client';
+import { requireAdmin } from '@/backend/security/auth';
+import { createAdminSupabaseClient } from '@/backend/supabase/admin';
+import { refundSchema } from '@/backend/security/validation';
+import { refundRazorpayPayment } from '@/backend/payments/razorpay';
+import { refundPayPalCapture } from '@/backend/payments/paypal';
+import { writeAuditLog } from '@/backend/services/audit';
+import { sendRefundEmail } from '@/backend/email/client';
 import { formatMoney } from '@/lib/currency';
 
 export const dynamic = 'force-dynamic';

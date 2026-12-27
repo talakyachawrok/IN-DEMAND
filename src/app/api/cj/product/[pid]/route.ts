@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { requireAdmin } from '@/lib/auth';
-import { cjGetInventoryByVid, cjGetProductDetail, cjGetProductVariants, isCJReady } from '@/lib/cj/client';
+import { requireAdmin } from '@/backend/security/auth';
+import { cjGetInventoryByVid, cjGetProductDetail, cjGetProductVariants, isCJReady } from '@/backend/cj/client';
 
 export const dynamic = 'force-dynamic';
 

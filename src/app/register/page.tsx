@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { UserPlus, AlertCircle, CheckCircle2 } from 'lucide-react';
-import { StoreShell } from '@/components/layout/StoreShell';
+import { StoreShell } from '@/frontend/components/layout/StoreShell';
 import { createClient } from '@/lib/supabase/client';
 
 export default function RegisterPage() {
