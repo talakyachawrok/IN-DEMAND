@@ -68,31 +68,36 @@ export function ProductListingClient({
   }, [initialProducts, search, categorySlug, activeCategorySlug, maxPrice, inStockOnly, sort]);
 
   return (
-    <div className="container-app py-12">
-      <div className="mb-8">
-        <h1 className="font-display text-3xl font-extrabold sm:text-4xl">{title}</h1>
-        {subtitle && <p className="mt-2 max-w-2xl text-sm text-gray-600">{subtitle}</p>}
+    <div className="container-app py-14 lg:py-20">
+      <div className="mb-12 border-b border-brand-border pb-8">
+        <p className="eyebrow mb-2">IN DEMAND Collection</p>
+        <h1 className="font-display text-3xl font-semibold sm:text-5xl text-brand-ink">{title}</h1>
+        {subtitle && (
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-brand-muted sm:text-base">
+            {subtitle}
+          </p>
+        )}
       </div>
 
-      {/* Filters Toolbar */}
-      <div className="mb-8 flex flex-col gap-3 rounded-2xl border border-gray-100 bg-brand-surface p-4 lg:flex-row lg:items-center">
-        <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+      {/* Minimalist Filter Bar */}
+      <div className="mb-8 flex flex-col gap-3 lg:flex-row lg:items-center">
+        <div className="relative flex-1 max-w-md">
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-subtle" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Filter products..."
-            className="input-field pl-9"
+            placeholder="Search products..."
+            className="input-field rounded-full pl-11 py-2.5"
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5 lg:ml-auto">
           {!activeCategorySlug && (
             <select
               value={categorySlug}
               onChange={(e) => setCategorySlug(e.target.value)}
-              className="input-field w-auto"
+              className="input-field rounded-full w-auto py-2.5 text-xs font-medium uppercase tracking-wider"
             >
               <option value="all">All Categories</option>
               {categories.map((c) => (
@@ -104,43 +109,44 @@ export function ProductListingClient({
           <input
             type="number"
             min="0"
-            placeholder="Max USD $"
+            placeholder="Max USD"
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
-            className="input-field w-28"
+            className="input-field rounded-full w-28 py-2.5 text-xs"
           />
 
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as typeof sort)}
-            className="input-field w-auto"
+            className="input-field rounded-full w-auto py-2.5 text-xs font-medium uppercase tracking-wider"
           >
             <option value="newest">Sort: Newest</option>
             <option value="popular">Sort: Popular</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
+            <option value="price_asc">Price: Low → High</option>
+            <option value="price_desc">Price: High → Low</option>
           </select>
 
-          <label className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5 text-xs font-semibold text-gray-700 cursor-pointer">
+          <label className="inline-flex items-center gap-2 rounded-full border border-brand-border bg-white px-4 py-2.5 text-xs font-medium uppercase tracking-wider text-brand-ink cursor-pointer hover:border-brand-ink transition">
             <input
               type="checkbox"
               checked={inStockOnly}
               onChange={(e) => setInStockOnly(e.target.checked)}
-              className="rounded border-gray-300 text-brand-blue"
+              className="rounded border-brand-border text-brand-ink"
             />
             In Stock
           </label>
         </div>
       </div>
 
-      <div className="mb-4 flex items-center justify-between text-xs font-medium text-gray-500">
-        <span className="inline-flex items-center gap-1.5">
-          <SlidersHorizontal className="h-3.5 w-3.5" /> {filtered.length} product{filtered.length === 1 ? '' : 's'}
+      <div className="mb-8 flex items-center justify-between text-xs uppercase tracking-[0.14em] text-brand-muted">
+        <span className="inline-flex items-center gap-2">
+          <SlidersHorizontal className="h-3.5 w-3.5 stroke-[1.5]" />
+          {filtered.length} {filtered.length === 1 ? 'object' : 'objects'}
         </span>
       </div>
 
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-12 md:grid-cols-3 lg:grid-cols-4">
           {filtered.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}

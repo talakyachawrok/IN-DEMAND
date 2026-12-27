@@ -1,36 +1,56 @@
 'use client';
 
-import { apiFetch } from '@/lib/api';
-
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
-import {
-  ArrowRight,
-  Cpu,
-  Home,
-  Watch,
-  Sparkles,
-  Dumbbell,
-  Car,
-  Plane,
-  Zap,
-  Flame,
-  PackagePlus,
-  ShieldCheck,
-  Globe,
-  Truck,
-  HeadphonesIcon,
-  CheckCircle2,
-} from 'lucide-react';
-import { BRAND } from '@/lib/constants';
+import { ArrowRight, Globe, ShieldCheck, Truck, HeadphonesIcon } from 'lucide-react';
+import { apiFetch } from '@/lib/api';
 import { Category, Product } from '@/types';
 import { ProductCard } from '@/components/store/ProductCard';
 import { EmptyCatalogState } from '@/components/store/EmptyCatalogState';
 
-const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
-  Cpu, Home, Watch, Sparkles, Dumbbell, Car, Plane, Zap, Flame, PackagePlus,
+const CATEGORY_IMAGES: Record<string, string> = {
+  'electronics-gadgets': '/images/editorial-tech.jpg',
+  'home-kitchen': '/images/editorial-home.jpg',
+  'travel-essentials': '/images/editorial-wellness.jpg',
+  'beauty-personal-care': '/images/editorial-wellness.jpg',
+  'car-accessories': '/images/editorial-automotive.jpg',
+  'smart-lifestyle': '/images/hero-editorial.jpg',
 };
+
+const EDITORIAL_STORIES = [
+  {
+    eyebrow: 'Collection 01 · Everyday Tech',
+    title: 'Quiet precision for the modern desk.',
+    description:
+      'Streamlined audio, charging, and workspace objects chosen for clean lines, tactile finishes, and dependable everyday utility — stripped of visual clutter.',
+    cta: 'Shop Electronics & Gadgets',
+    href: '/category/electronics-gadgets',
+    image: '/images/editorial-tech.jpg',
+    reverse: false,
+  },
+  {
+    eyebrow: 'Collection 02 · Home & Kitchen',
+    title: 'Objects that elevate daily rituals.',
+    description:
+      'From morning pours to calm counter organization, explore practical modern essentials curated to bring effortless order and understated warmth into your space.',
+    cta: 'Shop Home & Kitchen',
+    href: '/category/home-kitchen',
+    image: '/images/editorial-home.jpg',
+    reverse: true,
+  },
+  {
+    eyebrow: 'Collection 03 · Beauty & Wellness',
+    title: 'Calm rituals shaped by minimalism.',
+    description:
+      'Refined personal care tools, tactile textiles, and restorative everyday objects chosen to bring quiet luxury and clarity to your daily routine.',
+    cta: 'Shop Beauty & Personal Care',
+    href: '/category/beauty-personal-care',
+    image: '/images/editorial-wellness.jpg',
+    reverse: false,
+  },
+];
 
 export function HomepageClient({
   categories,
@@ -56,13 +76,12 @@ export function HomepageClient({
     try {
       const res = await apiFetch('/api/newsletter', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, source: 'homepage' }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Subscription failed');
       setSubState('success');
-      setSubMsg(data.message || 'Subscribed!');
+      setSubMsg(data.message || 'Subscribed to IN DEMAND dispatches.');
       setEmail('');
     } catch (err) {
       setSubState('error');
@@ -70,147 +89,136 @@ export function HomepageClient({
     }
   };
 
+  const featuredCategories = categories.filter((c) => CATEGORY_IMAGES[c.slug]).slice(0, 4);
+
   return (
-    <div>
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden border-b border-gray-100 bg-white">
-        <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-brand-blue/5 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -left-32 h-[420px] w-[420px] rounded-full bg-brand-orange/5 blur-3xl" />
+    <div className="bg-white">
+      {/* 1. Full-Width Editorial Hero Banner */}
+      <section className="relative w-full min-h-[78vh] lg:min-h-[84vh] flex items-end overflow-hidden bg-brand-stone">
+        <Image
+          src="/images/hero-editorial.jpg"
+          alt="Curated minimalist lifestyle objects in sunlit architectural interior"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-black/10" />
 
-        <div className="container-app relative py-20 lg:py-28">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-7 space-y-6"
-            >
-              <span className="inline-flex items-center gap-2 rounded-full border border-brand-orange/20 bg-brand-orange-light px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-brand-orange">
-                <Flame className="h-3.5 w-3.5" /> Global Trending Store · {BRAND.tagline}
-              </span>
-
-              <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-brand-ink sm:text-5xl lg:text-6xl">
-                {BRAND.heroHeading.replace('In Demand.', '')}
-                <span className="bg-gradient-to-r from-brand-blue to-brand-orange bg-clip-text text-transparent">
-                  In Demand.
-                </span>
-              </h1>
-
-              <p className="max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg">
-                {BRAND.heroSubtitle}
-              </p>
-
-              <div className="flex flex-wrap gap-3 pt-2">
-                <Link href="/shop" className="btn-primary px-7 py-3.5 text-base">
-                  Shop Now <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link href="/trending" className="btn-outline px-7 py-3.5 text-base">
-                  Explore Trending
-                </Link>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-4 text-xs font-medium text-gray-500">
-                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-brand-blue" /> Ships to UAE, SA, US, UK & CA</span>
-                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-brand-blue" /> Verified Order Tracking</span>
-                <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-brand-blue" /> Multi-Currency Pricing</span>
-              </div>
-            </motion.div>
-
-            {/* Right visual showcase card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.55, delay: 0.1 }}
-              className="lg:col-span-5"
-            >
-              <div className="rounded-3xl border border-gray-100 bg-brand-ink p-8 text-white shadow-2xl">
-                <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-gray-400">
-                  <span>International Markets</span>
-                  <span className="rounded-full bg-brand-blue/20 px-2.5 py-0.5 text-brand-blue">Live Platform</span>
-                </div>
-                <div className="mt-6 grid grid-cols-2 gap-3">
-                  {[
-                    { code: 'UAE', label: 'AED Pricing' },
-                    { code: 'KSA', label: 'SAR Pricing' },
-                    { code: 'US', label: 'USD Pricing' },
-                    { code: 'UK', label: 'GBP Pricing' },
-                    { code: 'CA', label: 'CAD Pricing' },
-                    { code: 'IN', label: 'INR Pricing' },
-                  ].map((m) => (
-                    <div
-                      key={m.code}
-                      className="rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:border-brand-blue/60"
-                    >
-                      <div className="font-display text-lg font-extrabold text-white">{m.code}</div>
-                      <div className="text-xs text-gray-400">{m.label}</div>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-6 flex items-center justify-between rounded-2xl bg-gradient-to-r from-brand-blue to-brand-blue-dark p-4">
-                  <div>
-                    <p className="text-xs font-medium text-blue-100">CJdropshipping Connected</p>
-                    <p className="font-display text-sm font-bold text-white">Real-time sourcing & tracking</p>
-                  </div>
-                  <Link href="/track-order" className="rounded-lg bg-white/20 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/30">
-                    Track
-                  </Link>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+        <div className="container-app relative z-10 pb-14 pt-32 sm:pb-20 lg:pb-24">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
+            className="max-w-2xl text-white"
+          >
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/80">
+              International Edition · Trending Products. Smarter Living.
+            </p>
+            <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.06] tracking-tight sm:text-6xl lg:text-[68px]">
+              Objects made for{' '}
+              <span className="font-serif italic font-normal">modern</span> living.
+            </h1>
+            <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/85 sm:text-base">
+              A curated edit of innovative tech, serene home essentials, and refined everyday
+              upgrades — delivered across UAE, Saudi Arabia, US, UK & Canada.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <Link
+                href="/shop"
+                className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink transition hover:bg-brand-surface"
+              >
+                Shop Now <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/trending"
+                className="inline-flex items-center gap-2 rounded-full border border-white/50 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition hover:bg-white/15"
+              >
+                Explore Trending
+              </Link>
+            </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Shop By Category */}
-      <section className="container-app py-16">
-        <div className="flex items-end justify-between mb-8">
+      {/* 2. Shop By Category — Visual Editorial Cards */}
+      <section className="container-app py-20 lg:py-28">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-blue">Explore</p>
-            <h2 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">Shop By Category</h2>
+            <p className="eyebrow">Curated Departments</p>
+            <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+              Shop by <span className="font-serif italic font-normal">category</span>
+            </h2>
           </div>
-          <Link href="/shop" className="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-brand-blue hover:underline">
-            View All <ArrowRight className="h-4 w-4" />
+          <Link
+            href="/shop"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink underline underline-offset-8 hover:text-brand-muted transition"
+          >
+            View All Departments <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {categories.slice(0, 10).map((cat) => {
-            const Icon = (cat.icon && ICON_MAP[cat.icon]) || Sparkles;
-            return (
-              <Link
-                key={cat.slug}
-                href={`/category/${cat.slug}`}
-                className="group flex flex-col items-start rounded-2xl border border-gray-100 bg-brand-surface p-5 transition-all hover:border-brand-blue/30 hover:bg-white hover:shadow-lg"
-              >
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white text-brand-blue shadow-sm transition group-hover:bg-brand-blue group-hover:text-white">
-                  <Icon className="h-5 w-5" />
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {(featuredCategories.length >= 4 ? featuredCategories : categories.slice(0, 4)).map((cat) => (
+            <Link
+              key={cat.slug}
+              href={`/category/${cat.slug}`}
+              className="group block"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-brand-surface">
+                <Image
+                  src={CATEGORY_IMAGES[cat.slug] || '/images/hero-editorial.jpg'}
+                  alt={cat.name}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between text-white">
+                  <span className="font-display text-lg font-medium">{cat.name}</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </div>
-                <h3 className="font-display text-sm font-bold text-brand-ink group-hover:text-brand-blue">
-                  {cat.name}
-                </h3>
-                <p className="mt-1 text-xs text-gray-500 line-clamp-2">{cat.description}</p>
-              </Link>
-            );
-          })}
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        {/* Clean text pills for remaining categories */}
+        <div className="mt-8 flex flex-wrap gap-2.5">
+          {categories.map((cat) => (
+            <Link
+              key={cat.slug}
+              href={`/category/${cat.slug}`}
+              className="rounded-full border border-brand-border bg-white px-4 py-2 text-xs font-medium text-brand-muted transition hover:border-brand-ink hover:text-brand-ink"
+            >
+              {cat.name}
+            </Link>
+          ))}
         </div>
       </section>
 
-      {/* Trending Products */}
-      <section className="bg-brand-surface py-16">
+      {/* 3. Trending Products (Live Supabase Data Only) */}
+      <section className="bg-brand-surface py-20 lg:py-28 border-y border-brand-border/60">
         <div className="container-app">
-          <div className="flex items-end justify-between mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
-              <p className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-brand-orange">
-                <Flame className="h-3.5 w-3.5" /> Hot Right Now
-              </p>
-              <h2 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">Trending Products</h2>
+              <p className="eyebrow">Currently In Demand</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+                Trending <span className="font-serif italic font-normal">now</span>
+              </h2>
             </div>
-            <Link href="/trending" className="text-sm font-semibold text-brand-blue hover:underline">
-              Explore All →
+            <Link
+              href="/trending"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink underline underline-offset-8 hover:text-brand-muted transition"
+            >
+              Shop Trending <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           {trending.length > 0 ? (
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-              {trending.map((p) => <ProductCard key={p.id} product={p} />)}
+            <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+              {trending.map((p) => (
+                <ProductCard key={p.id} product={p} />
+              ))}
             </div>
           ) : (
             <EmptyCatalogState dbConnected={dbConnected} />
@@ -218,126 +226,187 @@ export function HomepageClient({
         </div>
       </section>
 
-      {/* Best Sellers */}
-      {bestSellers.length > 0 && (
-        <section className="container-app py-16">
-          <div className="flex items-end justify-between mb-8">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-brand-blue">Customer Favorites</p>
-              <h2 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">Best Sellers</h2>
+      {/* 4. Alternating Editorial Image-and-Text Sections */}
+      <section className="container-app py-20 lg:py-28 space-y-24 lg:space-y-32">
+        {EDITORIAL_STORIES.map((story) => (
+          <motion.div
+            key={story.title}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: 'easeOut' }}
+            className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16"
+          >
+            <div className={`lg:col-span-7 ${story.reverse ? 'lg:order-2' : ''}`}>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-brand-surface">
+                <Image
+                  src={story.image}
+                  alt={story.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-cover"
+                />
+              </div>
             </div>
-            <Link href="/best-sellers" className="text-sm font-semibold text-brand-blue hover:underline">
-              View All →
+
+            <div className={`lg:col-span-5 space-y-5 ${story.reverse ? 'lg:order-1' : ''}`}>
+              <p className="eyebrow">{story.eyebrow}</p>
+              <h2 className="font-display text-3xl font-semibold leading-[1.15] text-brand-ink sm:text-4xl">
+                {story.title}
+              </h2>
+              <p className="text-sm leading-relaxed text-brand-muted sm:text-base">
+                {story.description}
+              </p>
+              <div className="pt-2">
+                <Link href={story.href} className="btn-outline">
+                  {story.cta} <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </section>
+
+      {/* 5. Best Sellers (when live products exist) */}
+      {bestSellers.length > 0 && (
+        <section className="container-app pb-20 lg:pb-28">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <p className="eyebrow">Most Collected</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+                Best <span className="font-serif italic font-normal">sellers</span>
+              </h2>
+            </div>
+            <Link
+              href="/best-sellers"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink underline underline-offset-8 hover:text-brand-muted"
+            >
+              View All <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {bestSellers.map((p) => <ProductCard key={p.id} product={p} />)}
+          <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+            {bestSellers.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
           </div>
         </section>
       )}
 
-      {/* Featured Collections */}
-      <section className="container-app py-16">
-        <div className="grid gap-6 md:grid-cols-2">
-          <Link
-            href="/category/electronics-gadgets"
-            className="group relative overflow-hidden rounded-3xl bg-brand-ink p-10 text-white transition hover:shadow-xl"
-          >
-            <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-brand-blue/30 blur-2xl" />
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-blue">Featured Collection</span>
-            <h3 className="mt-2 font-display text-3xl font-extrabold">Smart Tech & Everyday Gadgets</h3>
-            <p className="mt-2 max-w-sm text-sm text-gray-300">
-              High-utility innovations designed to save time and elevate your daily setup.
+      {/* 6. Full-Width Promotional Editorial Banner */}
+      <section className="relative overflow-hidden bg-brand-stone border-y border-brand-border">
+        <div className="container-app relative z-10 grid items-center gap-10 py-20 lg:py-28 lg:grid-cols-12">
+          <div className="lg:col-span-6 space-y-5">
+            <p className="eyebrow">International Storefront</p>
+            <h2 className="font-display text-3xl font-semibold leading-[1.12] sm:text-5xl text-brand-ink">
+              Designed to travel.{' '}
+              <span className="font-serif italic font-normal">Priced</span> transparently.
+            </h2>
+            <p className="max-w-md text-sm leading-relaxed text-brand-muted sm:text-base">
+              Browse seamlessly in USD, AED, SAR, GBP, INR, or CAD. Clear settlement pricing,
+              encrypted checkout, and verified carrier tracking on every international order.
             </p>
-            <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-white group-hover:text-brand-orange transition-colors">
-              Shop Gadgets <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
-
-          <Link
-            href="/category/home-kitchen"
-            className="group relative overflow-hidden rounded-3xl border border-gray-200 bg-gradient-to-br from-brand-orange-light to-white p-10 transition hover:shadow-xl"
-          >
-            <span className="text-xs font-bold uppercase tracking-wider text-brand-orange">Featured Collection</span>
-            <h3 className="mt-2 font-display text-3xl font-extrabold text-brand-ink">Modern Home & Kitchen Upgrades</h3>
-            <p className="mt-2 max-w-sm text-sm text-gray-600">
-              Clean, clever problem-solvers built for organized, smarter living.
-            </p>
-            <span className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-brand-ink group-hover:text-brand-orange transition-colors">
-              Shop Home <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
+            <div className="pt-2 flex flex-wrap gap-3">
+              <Link href="/new-arrivals" className="btn-primary">
+                Shop New Arrivals <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link href="/track-order" className="btn-outline">
+                Track An Order
+              </Link>
+            </div>
+          </div>
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-3xl">
+              <Image
+                src="/images/promo-banner.jpg"
+                alt="Curated minimalist everyday essentials"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* New Arrivals */}
+      {/* 7. New Arrivals (when live products exist) */}
       {newArrivals.length > 0 && (
-        <section className="bg-brand-surface py-16">
-          <div className="container-app">
-            <div className="flex items-end justify-between mb-8">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-brand-blue">Just Dropped</p>
-                <h2 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">New Arrivals</h2>
-              </div>
-              <Link href="/new-arrivals" className="text-sm font-semibold text-brand-blue hover:underline">
-                View All →
-              </Link>
+        <section className="container-app py-20 lg:py-28">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <p className="eyebrow">Latest Additions</p>
+              <h2 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
+                New <span className="font-serif italic font-normal">arrivals</span>
+              </h2>
             </div>
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-              {newArrivals.map((p) => <ProductCard key={p.id} product={p} />)}
-            </div>
+            <Link
+              href="/new-arrivals"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink underline underline-offset-8 hover:text-brand-muted"
+            >
+              Explore All <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+            {newArrivals.map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
           </div>
         </section>
       )}
 
-      {/* Why Shop With Us */}
-      <section className="container-app py-16">
-        <div className="text-center mb-10">
-          <p className="text-xs font-bold uppercase tracking-wider text-brand-blue">The IN DEMAND Standard</p>
-          <h2 className="mt-1 font-display text-2xl font-extrabold sm:text-3xl">Why Shop With Us</h2>
-        </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 8. Customer Benefits Strip */}
+      <section className="container-app py-20">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 border-t border-brand-border pt-14">
           {[
-            { icon: Globe, title: 'International Reach', desc: 'Delivering across UAE, Saudi Arabia, US, UK, Canada & more.' },
-            { icon: ShieldCheck, title: 'Secure Verified Checkout', desc: 'Tokenized payment gateways with server-side webhook verification.' },
-            { icon: Truck, title: 'Real Shipment Tracking', desc: 'Verified carrier tracking numbers with zero invented updates.' },
-            { icon: HeadphonesIcon, title: 'Responsive Support', desc: 'Dedicated ticket-based support for orders, shipping & returns.' },
+            { icon: Globe, title: 'Global Delivery', desc: 'Shipping to UAE, Saudi Arabia, US, UK, Canada, and supported markets.' },
+            { icon: ShieldCheck, title: 'Verified Checkout', desc: 'Tokenized gateways with server-side signed webhook confirmation.' },
+            { icon: Truck, title: 'Authentic Tracking', desc: 'Real carrier tracking numbers only — never fabricated events.' },
+            { icon: HeadphonesIcon, title: 'Dedicated Care', desc: 'Responsive ticket support for every order, question, or return.' },
           ].map((item) => (
-            <div key={item.title} className="rounded-2xl border border-gray-100 bg-white p-6">
-              <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-blue-light text-brand-blue">
-                <item.icon className="h-5 w-5" />
-              </div>
-              <h3 className="font-display text-base font-bold text-brand-ink">{item.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-gray-600">{item.desc}</p>
+            <div key={item.title} className="space-y-3">
+              <item.icon className="h-5 w-5 stroke-[1.4] text-brand-ink" />
+              <h3 className="font-display text-sm font-semibold uppercase tracking-[0.08em] text-brand-ink">
+                {item.title}
+              </h3>
+              <p className="text-sm leading-relaxed text-brand-muted">{item.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Newsletter */}
-      <section className="container-app pb-20">
-        <div className="rounded-3xl bg-brand-ink px-6 py-14 text-center text-white sm:px-12">
-          <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
-            Get Trending Drops First.
-          </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-gray-400">
-            Join our newsletter for new arrivals, seasonal offers, and curated must-haves.
+      {/* 9. Minimalist Newsletter Section */}
+      <section className="container-app pb-24">
+        <div className="rounded-3xl bg-brand-ink px-6 py-16 text-center text-white sm:px-14">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/60">
+            The Dispatch
           </p>
-          <form onSubmit={handleSubscribe} className="mx-auto mt-6 flex max-w-md flex-col sm:flex-row gap-2.5">
+          <h2 className="mt-3 font-serif italic text-3xl sm:text-5xl font-normal">
+            First access to new releases.
+          </h2>
+          <p className="mx-auto mt-3 max-w-md text-sm text-white/70">
+            Occasional notes on newly curated essentials, restocks, and seasonal edits.
+          </p>
+          <form
+            onSubmit={handleSubscribe}
+            className="mx-auto mt-8 flex max-w-md flex-col sm:flex-row gap-3"
+          >
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email address"
-              className="flex-1 rounded-xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-gray-400 focus:border-brand-blue focus:outline-none"
+              placeholder="Email address"
+              className="flex-1 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-sm text-white placeholder:text-white/50 focus:border-white focus:outline-none"
             />
-            <button type="submit" disabled={subState === 'loading'} className="btn-orange shrink-0 px-6 py-3">
+            <button
+              type="submit"
+              disabled={subState === 'loading'}
+              className="rounded-full bg-white px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink transition hover:bg-brand-surface disabled:opacity-50"
+            >
               {subState === 'loading' ? 'Joining...' : 'Subscribe'}
             </button>
           </form>
           {subMsg && (
-            <p className={`mt-3 text-xs font-medium ${subState === 'success' ? 'text-emerald-400' : 'text-rose-400'}`}>
+            <p className={`mt-4 text-xs ${subState === 'success' ? 'text-emerald-300' : 'text-rose-300'}`}>
               {subMsg}
             </p>
           )}

@@ -1,10 +1,10 @@
 import React from 'react';
 import Link from 'next/link';
-import { PackageSearch, ArrowRight, Settings } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 export function EmptyCatalogState({
-  title = 'No published products yet',
-  description = 'Your IN DEMAND catalog is connected and ready. Import real products from CJdropshipping or add products manually inside the admin dashboard.',
+  title = 'New season curation arriving soon',
+  description = 'Live catalog products load directly from Supabase. Import products via CJdropshipping or add them manually in the admin dashboard.',
   dbConnected = true,
 }: {
   title?: string;
@@ -12,22 +12,20 @@ export function EmptyCatalogState({
   dbConnected?: boolean;
 }) {
   return (
-    <div className="rounded-3xl border border-dashed border-gray-200 bg-brand-surface p-10 text-center">
-      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white shadow-sm">
-        <PackageSearch className="h-7 w-7 text-brand-blue" />
-      </div>
-      <h3 className="font-display text-xl font-bold text-brand-ink">{title}</h3>
-      <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-gray-600">
+    <div className="rounded-3xl border border-brand-border bg-brand-surface px-8 py-14 text-center">
+      <p className="eyebrow mb-3">Catalog Status</p>
+      <h3 className="font-serif italic text-3xl text-brand-ink sm:text-4xl">{title}</h3>
+      <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-brand-muted">
         {dbConnected
           ? description
-          : 'Supabase environment variables are not configured yet. Connect NEXT_PUBLIC_SUPABASE_URL and keys to load live catalog products, accounts, and orders.'}
+          : 'Connect your backend API & Supabase credentials to display live inventory, pricing, and verified reviews.'}
       </p>
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link href="/admin/cj-importer" className="btn-primary">
-          Open CJ Product Importer <ArrowRight className="h-4 w-4" />
+          Open Product Importer <ArrowRight className="h-3.5 w-3.5" />
         </Link>
         <Link href="/admin/integrations" className="btn-outline">
-          <Settings className="h-4 w-4" /> Integration Status
+          Integration Status
         </Link>
       </div>
     </div>

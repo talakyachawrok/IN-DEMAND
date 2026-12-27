@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   Search,
   ShoppingBag,
@@ -14,7 +15,6 @@ import {
 } from 'lucide-react';
 import { BRAND, DEFAULT_CATEGORIES, SUPPORTED_CURRENCIES } from '@/lib/constants';
 import { useStore } from '@/components/providers/StoreProvider';
-import { useRouter } from 'next/navigation';
 import { CartDrawer } from './CartDrawer';
 
 export function SiteHeader() {
@@ -35,34 +35,37 @@ export function SiteHeader() {
   };
 
   const navLinks = [
-    { label: 'Home', href: '/' },
-    { label: 'Shop All', href: '/shop' },
-    { label: 'Trending Now', href: '/trending' },
+    { label: 'Shop', href: '/shop' },
+    { label: 'Trending', href: '/trending' },
     { label: 'Best Sellers', href: '/best-sellers' },
     { label: 'New Arrivals', href: '/new-arrivals' },
   ];
 
   return (
     <>
-      {/* Announcement Bar */}
-      <div className="bg-brand-ink text-white">
-        <div className="container-app flex items-center justify-between py-2 text-xs font-medium">
-          <span className="hidden sm:inline text-white/70">International Shipping: UAE · SA · US · UK · CA</span>
-          <Link href="/trending" className="mx-auto sm:mx-0 flex items-center gap-2 hover:text-brand-orange transition-colors">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-brand-orange animate-pulse-subtle" />
-            <span>{BRAND.announcement}</span>
+      {/* Refined Top Utility Bar */}
+      <div className="bg-brand-ink text-white/90">
+        <div className="container-app flex h-9 items-center justify-between text-[11px] tracking-[0.06em]">
+          <span className="hidden md:inline text-white/60 uppercase">
+            Worldwide Shipping · UAE · KSA · US · UK · CA
+          </span>
+          <Link
+            href="/trending"
+            className="mx-auto md:mx-0 hover:text-white transition-colors uppercase font-medium"
+          >
+            {BRAND.announcement}
           </Link>
-          <div className="hidden sm:flex items-center gap-1.5">
-            <Globe className="h-3.5 w-3.5 text-white/60" />
+          <div className="hidden md:flex items-center gap-1.5">
+            <Globe className="h-3 w-3 text-white/50" />
             <select
               aria-label="Select Currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value as typeof currency)}
-              className="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer"
+              className="bg-transparent text-[11px] font-medium uppercase tracking-wider text-white focus:outline-none cursor-pointer"
             >
               {SUPPORTED_CURRENCIES.map((c) => (
                 <option key={c.code} value={c.code} className="text-black">
-                  {c.flag} {c.code}
+                  {c.code}
                 </option>
               ))}
             </select>
@@ -70,32 +73,38 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Main Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-gray-100 bg-white/95 backdrop-blur-md">
-        <div className="container-app flex h-16 items-center justify-between gap-4">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 shrink-0 group">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-ink text-white font-display font-black text-sm group-hover:bg-brand-blue transition-colors">
-              ID
-            </div>
-            <span className="font-display text-xl font-extrabold tracking-tight text-brand-ink">
-              IN <span className="text-brand-blue">DEMAND</span>
+      {/* Minimalist Sticky Editorial Header */}
+      <header className="sticky top-0 z-40 border-b border-brand-border/80 bg-white/95 backdrop-blur-md">
+        <div className="container-app flex h-[72px] items-center justify-between gap-6">
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label="Toggle menu"
+            className="lg:hidden -ml-2 p-2 text-brand-ink hover:text-brand-muted transition-colors"
+          >
+            {mobileOpen ? <X className="h-5 w-5 stroke-[1.5]" /> : <Menu className="h-5 w-5 stroke-[1.5]" />}
+          </button>
+
+          {/* Brand Wordmark */}
+          <Link href="/" className="shrink-0 group">
+            <span className="font-display text-xl sm:text-[22px] font-bold tracking-[0.18em] text-brand-ink uppercase">
+              IN DEMAND
             </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6">
+          {/* Center Navigation */}
+          <nav className="hidden lg:flex items-center gap-9">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-sm font-medium text-gray-700 hover:text-brand-blue transition-colors whitespace-nowrap"
+                className="text-xs font-medium uppercase tracking-[0.12em] text-brand-ink/80 hover:text-brand-ink transition-colors whitespace-nowrap"
               >
                 {link.label}
               </Link>
             ))}
 
-            {/* Categories Dropdown */}
             <div
               className="relative"
               onMouseEnter={() => setCatOpen(true)}
@@ -104,19 +113,22 @@ export function SiteHeader() {
               <button
                 type="button"
                 onClick={() => setCatOpen((v) => !v)}
-                className="flex items-center gap-1 text-sm font-medium text-gray-700 hover:text-brand-blue transition-colors"
+                className="flex items-center gap-1 text-xs font-medium uppercase tracking-[0.12em] text-brand-ink/80 hover:text-brand-ink transition-colors"
               >
-                Categories <ChevronDown className="h-4 w-4" />
+                Collections <ChevronDown className="h-3.5 w-3.5 stroke-[1.5]" />
               </button>
               {catOpen && (
-                <div className="absolute left-1/2 top-full pt-3 -translate-x-1/2 w-[480px] z-50">
-                  <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-xl grid grid-cols-2 gap-1">
+                <div className="absolute left-1/2 top-full pt-4 -translate-x-1/2 w-[520px] z-50">
+                  <div className="rounded-2xl border border-brand-border bg-white p-6 shadow-editorial-hover grid grid-cols-2 gap-x-6 gap-y-2">
+                    <div className="col-span-2 mb-2 pb-2 border-b border-brand-border/70">
+                      <span className="eyebrow">Explore By Category</span>
+                    </div>
                     {DEFAULT_CATEGORIES.map((cat) => (
                       <Link
                         key={cat.slug}
                         href={`/category/${cat.slug}`}
                         onClick={() => setCatOpen(false)}
-                        className="rounded-xl px-3 py-2 text-sm font-medium text-gray-700 hover:bg-brand-blue-light hover:text-brand-blue transition-colors"
+                        className="rounded-lg px-2 py-2 text-sm text-brand-ink/80 hover:bg-brand-surface hover:text-brand-ink transition-colors"
                       >
                         {cat.name}
                       </Link>
@@ -127,32 +139,32 @@ export function SiteHeader() {
             </div>
 
             <Link
-              href="/contact"
-              className="text-sm font-medium text-gray-700 hover:text-brand-blue transition-colors"
+              href="/about"
+              className="text-xs font-medium uppercase tracking-[0.12em] text-brand-ink/80 hover:text-brand-ink transition-colors"
             >
-              Contact
+              Journal
             </Link>
           </nav>
 
-          {/* Action Icons */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Right Icon Utility Bar */}
+          <div className="flex items-center gap-1 sm:gap-2">
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
               aria-label="Search products"
-              className="rounded-xl p-2 text-gray-700 hover:bg-gray-100 transition-colors"
+              className="rounded-full p-2.5 text-brand-ink/80 hover:bg-brand-surface hover:text-brand-ink transition-colors"
             >
-              <Search className="h-5 w-5" />
+              <Search className="h-[18px] w-[18px] stroke-[1.5]" />
             </button>
 
             <Link
               href="/wishlist"
               aria-label="Wishlist"
-              className="relative hidden sm:inline-flex rounded-xl p-2 text-gray-700 hover:bg-gray-100 transition-colors"
+              className="relative hidden sm:inline-flex rounded-full p-2.5 text-brand-ink/80 hover:bg-brand-surface hover:text-brand-ink transition-colors"
             >
-              <Heart className="h-5 w-5" />
+              <Heart className="h-[18px] w-[18px] stroke-[1.5]" />
               {wishlistIds.length > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-orange text-[10px] font-bold text-white">
+                <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-brand-ink text-[9px] font-bold text-white">
                   {wishlistIds.length}
                 </span>
               )}
@@ -161,106 +173,89 @@ export function SiteHeader() {
             <Link
               href="/account"
               aria-label="Account"
-              className="rounded-xl p-2 text-gray-700 hover:bg-gray-100 transition-colors"
+              className="rounded-full p-2.5 text-brand-ink/80 hover:bg-brand-surface hover:text-brand-ink transition-colors"
             >
-              <User className="h-5 w-5" />
+              <User className="h-[18px] w-[18px] stroke-[1.5]" />
             </Link>
 
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              aria-label="Shopping cart"
-              className="relative flex items-center gap-1.5 rounded-xl bg-brand-ink px-3 py-2 text-sm font-semibold text-white hover:bg-brand-blue transition-colors"
+              aria-label="Shopping bag"
+              className="relative flex items-center gap-2 rounded-full p-2.5 text-brand-ink hover:bg-brand-surface transition-colors"
             >
-              <ShoppingBag className="h-4 w-4" />
-              <span className="hidden sm:inline">Cart</span>
-              <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-brand-orange px-1 text-[11px] font-bold text-white">
-                {cartCount}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen((v) => !v)}
-              aria-label="Toggle menu"
-              className="lg:hidden rounded-xl p-2 text-gray-700 hover:bg-gray-100"
-            >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              <ShoppingBag className="h-[18px] w-[18px] stroke-[1.5]" />
+              <span className="text-[11px] font-semibold tracking-wider">{cartCount}</span>
             </button>
           </div>
         </div>
 
-        {/* Expandable Search Bar */}
+        {/* Clean Expandable Search Overlay */}
         {searchOpen && (
-          <div className="border-t border-gray-100 bg-white py-3">
-            <form onSubmit={handleSearch} className="container-app flex gap-2">
+          <div className="border-t border-brand-border/80 bg-brand-surface py-5">
+            <form onSubmit={handleSearch} className="container-app flex items-center gap-3 max-w-2xl">
+              <Search className="h-4 w-4 text-brand-muted shrink-0" />
               <input
                 type="search"
                 autoFocus
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search trending products, gadgets, home essentials..."
-                className="input-field"
+                placeholder="Search everyday tech, home upgrades, travel essentials..."
+                className="w-full bg-transparent text-sm text-brand-ink placeholder:text-brand-subtle focus:outline-none py-1.5"
               />
-              <button type="submit" className="btn-primary shrink-0">
+              <button type="submit" className="btn-primary py-2 px-5 shrink-0">
                 Search
+              </button>
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                className="p-2 text-brand-muted hover:text-brand-ink"
+                aria-label="Close search"
+              >
+                <X className="h-4 w-4" />
               </button>
             </form>
           </div>
         )}
 
-        {/* Mobile Drawer Menu */}
+        {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-gray-100 bg-white px-4 pb-6 pt-3 space-y-4">
-            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-              <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Currency</span>
+          <div className="lg:hidden border-t border-brand-border bg-white px-6 pb-8 pt-4 space-y-6">
+            <div className="flex items-center justify-between border-b border-brand-border/80 pb-4">
+              <span className="eyebrow">Currency</span>
               <select
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value as typeof currency)}
-                className="rounded-lg border border-gray-200 px-2.5 py-1 text-sm font-medium"
+                className="rounded-full border border-brand-border bg-brand-surface px-3 py-1.5 text-xs font-medium"
               >
                 {SUPPORTED_CURRENCIES.map((c) => (
                   <option key={c.code} value={c.code}>
-                    {c.flag} {c.code} — {c.name}
+                    {c.code} — {c.name}
                   </option>
                 ))}
               </select>
             </div>
             <div className="grid gap-1">
-              {navLinks.map((link) => (
+              {[...navLinks, { label: 'Track Order', href: '/track-order' }, { label: 'Contact', href: '/contact' }, { label: 'About', href: '/about' }].map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-xl px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-50"
+                  className="py-2.5 text-sm font-medium uppercase tracking-[0.1em] text-brand-ink border-b border-brand-border/50"
                 >
                   {link.label}
                 </Link>
               ))}
-              <Link
-                href="/track-order"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-50"
-              >
-                Track Order
-              </Link>
-              <Link
-                href="/contact"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3 py-2 text-sm font-semibold text-gray-800 hover:bg-gray-50"
-              >
-                Contact
-              </Link>
             </div>
             <div>
-              <p className="px-3 mb-1 text-xs font-semibold uppercase tracking-wider text-gray-400">Categories</p>
-              <div className="grid grid-cols-2 gap-1">
+              <p className="eyebrow mb-3">Collections</p>
+              <div className="grid grid-cols-2 gap-2">
                 {DEFAULT_CATEGORIES.map((cat) => (
                   <Link
                     key={cat.slug}
                     href={`/category/${cat.slug}`}
                     onClick={() => setMobileOpen(false)}
-                    className="rounded-lg px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-brand-blue-light hover:text-brand-blue"
+                    className="py-1.5 text-xs text-brand-muted hover:text-brand-ink"
                   >
                     {cat.name}
                   </Link>

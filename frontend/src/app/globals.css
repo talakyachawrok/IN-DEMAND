@@ -6,6 +6,7 @@
   :root {
     --font-inter: 'Inter', system-ui, sans-serif;
     --font-jakarta: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    --font-cormorant: 'Cormorant Garamond', Georgia, serif;
   }
 
   html {
@@ -15,7 +16,7 @@
   }
 
   body {
-    @apply bg-white text-brand-ink font-sans;
+    @apply bg-white text-brand-ink font-sans selection:bg-brand-ink selection:text-white;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -25,30 +26,34 @@
 
 @layer components {
   .container-app {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-muted;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-blue px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-blue-dark focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-ink px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-brand-charcoal focus:outline-none focus:ring-2 focus:ring-brand-ink focus:ring-offset-2 disabled:opacity-40 disabled:cursor-not-allowed;
   }
 
   .btn-dark {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-ink px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-brand-ink focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-ink px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-brand-charcoal focus:outline-none focus:ring-2 focus:ring-brand-ink focus:ring-offset-2 disabled:opacity-40 disabled:cursor-not-allowed;
   }
 
   .btn-orange {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-orange px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-brand-orange-dark focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand-charcoal px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-black focus:outline-none focus:ring-2 focus:ring-brand-ink focus:ring-offset-2 disabled:opacity-40 disabled:cursor-not-allowed;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-brand-ink transition-all duration-200 hover:border-brand-ink hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:ring-offset-2 disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-border bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-brand-ink transition-all duration-300 hover:border-brand-ink hover:bg-brand-surface focus:outline-none focus:ring-2 focus:ring-brand-ink focus:ring-offset-2 disabled:opacity-40;
   }
 
   .input-field {
-    @apply w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm text-brand-ink placeholder:text-gray-400 transition-colors focus:border-brand-blue focus:outline-none focus:ring-2 focus:ring-brand-blue/20;
+    @apply w-full rounded-xl border border-brand-border bg-white px-4 py-3 text-sm text-brand-ink placeholder:text-brand-subtle transition-colors duration-200 focus:border-brand-ink focus:outline-none focus:ring-1 focus:ring-brand-ink;
   }
 
   .card-premium {
-    @apply rounded-2xl border border-gray-100 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-300 hover:border-gray-200 hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)];
+    @apply rounded-2xl border border-brand-border/70 bg-white shadow-editorial transition-all duration-300 hover:border-brand-border hover:shadow-editorial-hover;
   }
 }

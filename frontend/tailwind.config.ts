@@ -10,39 +10,30 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          blue: '#0066FF',
-          'blue-dark': '#0052CC',
-          'blue-light': '#E6F0FF',
-          orange: '#FF5C00',
-          'orange-dark': '#E04F00',
-          'orange-light': '#FFF0E6',
-          ink: '#0A0A0A',
-          surface: '#F8FAFC',
-          border: '#E5E7EB',
+          ink: '#111110',
+          charcoal: '#292724',
+          surface: '#F7F6F3',
+          stone: '#EFEDE8',
+          border: '#E6E4DE',
+          muted: '#6B665F',
+          subtle: '#9A948C',
+          // Refined accents (kept for admin dashboard compatibility & subtle status indicators)
+          blue: '#1E40AF',
+          'blue-dark': '#1E3A8A',
+          'blue-light': '#EEF2FF',
+          orange: '#B45309',
+          'orange-dark': '#92400E',
+          'orange-light': '#FEF3C7',
         },
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         display: ['var(--font-jakarta)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
+        serif: ['var(--font-cormorant)', 'Georgia', 'serif'],
       },
-      animation: {
-        'fade-in': 'fadeIn 0.4s ease-out',
-        'slide-up': 'slideUp 0.5s ease-out',
-        'pulse-subtle': 'pulseSubtle 2.5s ease-in-out infinite',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(14px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        pulseSubtle: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.7' },
-        },
+      boxShadow: {
+        editorial: '0 2px 12px rgba(17, 17, 16, 0.04)',
+        'editorial-hover': '0 16px 40px rgba(17, 17, 16, 0.08)',
       },
     },
   },
