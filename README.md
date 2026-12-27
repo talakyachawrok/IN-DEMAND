@@ -2,127 +2,89 @@
 
 **Tagline:** *"Trending Products. Smarter Living."*
 
-Complete, production-ready international dropshipping platform built with **Next.js 14 (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **Lucide Icons**, **Recharts**, **Supabase PostgreSQL/Auth/Storage**, **CJdropshipping Official API 2.0**, and a configurable **Razorpay International / PayPal Cross-Border** payment architecture.
+Decoupled **monorepo** with **two separate, independently deployable top-level folders**:
 
-## Project Separation (Frontend & Backend)
-
-The codebase is cleanly separated into dedicated frontend and backend modules while keeping single-click Vercel deployment intact:
-
-- **Frontend:** [`src/frontend/`](src/frontend/) ([`FRONTEND.md`](FRONTEND.md)) — UI components, layouts, providers, storefront & admin clients.
-- **Backend:** [`src/backend/`](src/backend/) ([`BACKEND.md`](BACKEND.md)) — server-only services, CJdropshipping API 2.0 client, payment gateways, webhooks, auth/RBAC, validation, email & Supabase server clients.
-- **Shared utilities:** `src/lib/` — constants, multi-currency helpers, pricing calculator formula, browser Supabase client.
-- **Routing:** `src/app/` — Next.js App Router pages & `/api/*` endpoints.
+```
+IN DEMAND/
+├── frontend/          # Standalone Next.js 14 App (Deploy on Vercel)
+│   ├── package.json
+│   ├── .env.example
+│   └── src/
+│       ├── app/       # Public storefront, checkout, tracking, policies, account & admin pages
+│       ├── components/# Layouts, providers, storefront & admin UI
+│       └── lib/       # api.ts client helper, currency, pricing, constants, browser Supabase auth
+│
+└── backend/           # Standalone Node.js + Express + TypeScript API (Deploy on Render / Railway / VPS)
+    ├── package.json
+    ├── .env.example
+    ├── supabase/      # PostgreSQL schema (001_initial_schema.sql) & reference seed.sql
+    └── src/
+        ├── server.ts  # Express server (CORS, raw-body webhooks, security headers, routers)
+        ├── routes/    # public, checkout, webhooks, cj, admin
+        ├── cj/        # Official CJdropshipping API 2.0 client
+        ├── payments/  # Razorpay International & PayPal Orders v2 + signed webhooks + refunds
+        ├── email/     # Resend transactional emails
+        ├── security/  # Bearer JWT + RBAC admin middleware, Zod validation, rate limiting
+        ├── services/  # Safe CJ fulfillment, audit logs, notifications
+        └── supabase/  # Service-role admin client
+```
 
 ---
 
-## 1. Quick Start
+## 1. Run Locally (Two Terminals)
 
+### Backend API (`http://localhost:5000`)
 ```bash
-# 1. Install dependencies
+cd backend
+cp .env.example .env          # Fill in Supabase, CJ, Razorpay/PayPal & Resend keys
 npm install
-
-# 2. Copy environment template and fill in your credentials
-cp .env.example .env.local
-
-# 3. Start development server
 npm run dev
+```
 
-# 4. Typecheck & Production build
-npm run typecheck
-npm run build
+### Frontend App (`http://localhost:3000`)
+```bash
+cd frontend
+cp .env.example .env.local    # Set NEXT_PUBLIC_API_URL=http://localhost:5000 & public Supabase keys
+npm install
+npm run dev
 ```
 
 ---
 
 ## 2. Database Setup (Supabase PostgreSQL)
 
-1. Create a new project at [supabase.com](https://supabase.com).
-2. In **SQL Editor**, run:
-   - [`supabase/migrations/001_initial_schema.sql`](supabase/migrations/001_initial_schema.sql) — creates all 28+ tables, foreign keys, indexes, `updated_at` triggers, review aggregate triggers, storage bucket, and strict **Row Level Security (RLS)** policies.
-   - [`supabase/seed.sql`](supabase/seed.sql) — inserts the 10 core categories, default store settings, and baseline exchange rates (contains **no** fake orders, fake reviews, or fake tracking events).
-3. Copy `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` (server-only!) into `.env.local`.
+Run these two SQL files inside **Supabase → SQL Editor**:
+1. [`backend/supabase/migrations/001_initial_schema.sql`](backend/supabase/migrations/001_initial_schema.sql)
+2. [`backend/supabase/seed.sql`](backend/supabase/seed.sql)
 
-### Admin Login Setup (RBAC)
-1. Register your owner account via `/register`.
-2. In Supabase SQL Editor, run (replacing with your email):
-   ```sql
-   INSERT INTO public.admin_users (user_id, email, full_name, role, is_active)
-   SELECT id, email, COALESCE(raw_user_meta_data->>'full_name', 'Store Owner'), 'super_admin', TRUE
-   FROM auth.users
-   WHERE email = 'your-admin@example.com'
-   ON CONFLICT (user_id) DO UPDATE SET role = 'super_admin', is_active = TRUE;
-   ```
-3. Sign in at `/login` and open `/admin`.
+Promote your owner account to admin after registering at `/register`:
+```sql
+INSERT INTO public.admin_users (user_id, email, full_name, role, is_active)
+SELECT id, email, COALESCE(raw_user_meta_data->>'full_name', 'Store Owner'), 'super_admin', TRUE
+FROM auth.users
+WHERE email = 'your-admin@example.com'
+ON CONFLICT (user_id) DO UPDATE SET role = 'super_admin', is_active = TRUE;
+```
 
 ---
 
-## 3. CJdropshipping Official API 2.0 Integration
+## 3. Separate Deployment
 
-Documentation: https://developers.cjdropshipping.com/
-
-Implemented endpoints in [`src/lib/cj/client.ts`](src/lib/cj/client.ts):
-- `POST /v1/authentication/getAccessToken` (persisted in `cj_tokens` table)
-- `POST /v1/authentication/refreshAccessToken` (auto-refreshed before expiry)
-- `GET  /v1/product/getCategory`
-- `GET  /v1/product/listV2`
-- `GET  /v1/product/query` (with `features=enable_description`, `enable_inventory`, `enable_category`)
-- `GET  /v1/product/variant/query`
-- `GET  /v1/product/stock/queryByVid`
-- `POST /v1/logistic/freightCalculate`
-- `POST /v1/shopping/order/createOrderV2` (default `payType: "3"` = safe create-without-auto-pay)
-- `POST /v1/shopping/pay/payBalanceV2`
-- `GET  /v1/shopping/order/getOrderDetail`
-- `GET  /v1/logistic/trackInfo`
-
-**Required credential:** `CJ_API_KEY` (from *My CJ → Authorization → API → API Key*).  
-Products imported from `/admin/cj-importer` default to **`draft`** status and are **never auto-published**.  
-Orders are **never** submitted to CJ unless `payment_status === 'paid'`.
+- **Backend (`backend/`)** → Deploy to **Render**, **Railway**, **Fly.io**, or VPS:
+  - Root Directory: `backend`
+  - Build Command: `npm install && npm run build`
+  - Start Command: `npm start`
+  - Set `FRONTEND_URL` to your live Vercel domain (e.g. `https://indemand.store`) for CORS.
+  - Register payment webhooks pointing to `https://YOUR_BACKEND_DOMAIN/api/webhooks/razorpay` and `https://YOUR_BACKEND_DOMAIN/api/webhooks/paypal`.
+- **Frontend (`frontend/`)** → Deploy to **Vercel**:
+  - Root Directory: `frontend`
+  - Set `NEXT_PUBLIC_API_URL` to your live backend API URL (`https://YOUR_BACKEND_DOMAIN`).
+  - Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, and `NEXT_PUBLIC_SITE_URL`.
 
 ---
 
-## 4. Payment Gateways (India-Based Merchant Selling Internationally)
+## 4. Security & Compliance Notes
 
-| Gateway | Status | Notes for India-based Dropshippers |
-|---|---|---|
-| **Razorpay International** | Architecture + HMAC-SHA256 Webhook Ready | Requires RBI PA-CB KYC activation & manual dropshipping underwriting review. Settles in INR with **e-FIRC** support. |
-| **PayPal India** | Orders v2 + Verified Webhook Ready | Global currencies (USD, GBP, CAD, AED, etc.). Automatic INR repatriation under RBI rules; rolling reserves may apply. |
-
-**Security guarantees:**
-- Never collects or stores raw card numbers or CVV.
-- Server recomputes all order totals from Supabase DB (never trusts client amounts).
-- Explicit `display_currency` vs `settlement_currency` tracking.
-- Idempotency keys on orders, payments, and webhook events (`webhook_events` table).
-- Refunds executed via real provider APIs at `/api/admin/refunds`.
-
-**Webhook Endpoints to register in provider dashboards:**
-- Razorpay: `https://yourdomain.com/api/webhooks/razorpay`
-- PayPal: `https://yourdomain.com/api/webhooks/paypal`
-
----
-
-## 5. Tax & Compliance Note
-
-The store settings panel (`/admin/settings`) provides configurable fields for GSTIN, LUT number (zero-rated exports under Indian GST), IEC code, invoice prefix, and destination-country tax rules. **Consult a qualified CA / tax advisor regarding Indian GST, LUT, FEMA, e-FIRC reconciliation, and foreign VAT/sales tax before enabling live tax collection.**
-
----
-
-## 6. Deployment (Vercel + Supabase)
-
-1. Push this repository to GitHub/GitLab.
-2. Import into [Vercel](https://vercel.com).
-3. Add all variables from `.env.example` into Vercel Project Environment Variables.
-4. Set `NEXT_PUBLIC_SITE_URL` to your custom domain (`https://yourdomain.com`).
-5. Register Razorpay and PayPal production webhooks pointing to your live domain.
-6. Verify SSL and run a sandbox end-to-end test order.
-
----
-
-## 7. Remaining External Credentials & Approvals Checklist
-
-- [ ] Supabase project URL, anon key, service role key
-- [ ] CJdropshipping account API key (`CJ_API_KEY`)
-- [ ] Razorpay International (PA-CB) KYC + dropshipping approval + webhook secret
-- [ ] PayPal India business verification + purpose codes + webhook ID
-- [ ] Resend API key & verified sender domain (`EMAIL_FROM`)
-- [ ] Custom domain & Vercel production deployment
-- [ ] CA/tax advisor review of GST, LUT, FEMA & export invoices
+- **Zero secret leakage:** `frontend/` never holds `SUPABASE_SERVICE_ROLE_KEY`, `CJ_API_KEY`, payment secrets, or email API keys.
+- **Raw-body signed webhooks:** `/api/webhooks/*` is mounted with `express.raw()` before `express.json()` so HMAC-SHA256 (Razorpay) and PayPal signature verification always verify exact bytes.
+- **India-based merchant compliance:** Consult a CA regarding Indian GST, LUT, FEMA, e-FIRC reconciliation, and Razorpay PA-CB / PayPal India dropshipping eligibility.
