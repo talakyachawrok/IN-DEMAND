@@ -3,28 +3,23 @@
 import { createClient } from '@/lib/supabase/client';
 
 export const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'
+  process.env.NEXT_PUBLIC_API_URL || ''
 ).replace(/\/$/, '');
 
-/**
- * Resolves a backend API path (e.g. "/api/products") against NEXT_PUBLIC_API_URL
- * and automatically attaches the user's Supabase Bearer JWT when signed in.
- */
-export async function apiFetch(
-  path: string,
-  init: RequestInit = {}
-): Promise<Response> {
+const hasSupabaseClient = () =>
+  Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
+  );
+
+export async function apiFetch(path: string, init: RequestInit = {}): Promise<Response> {
   const headers = new Headers(init.headers || {});
   if (init.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
 
-  // Attach Supabase session access token for authenticated / admin endpoints
-  if (
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY &&
-    !headers.has('Authorization')
-  ) {
+  if (hasSupabaseClient() && !headers.has('Authorization')) {
     try {
       const supabase = createClient();
       const {
@@ -34,10 +29,20 @@ export async function apiFetch(
         headers.set('Authorization', `Bearer ${session.access_token}`);
       }
     } catch {
-      // Unauthenticated request continues without Bearer token
+      // unauthenticated
     }
   }
 
-  const url = path.startsWith('http') ? path : `${API_BASE_URL}${path}`;
-  return fetch(url, { ...init, headers });
+  if (path.startsWith('http')) return fetch(path, { ...init, headers });
+  if (!API_BASE_URL) {
+    return new Response(
+      JSON.stringify({
+        error:
+          'Standalone backend API (NEXT_PUBLIC_API_URL) is not configured on Vercel. Deploy backend/ and set NEXT_PUBLIC_API_URL for CJdropshipping & webhook endpoints.',
+      }),
+      { status: 503, headers: { 'Content-Type': 'application/json' } }
+    );
+  }
+
+  return fetch(`${API_BASE_URL}${path}`, { ...init, headers });
 }

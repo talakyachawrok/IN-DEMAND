@@ -68,13 +68,17 @@ export default function CJProductImporterPage() {
 
   const handleTest = async () => {
     setConnStatus('Testing CJ API 2.0 authentication...');
-    const res = await apiFetch('/api/cj/test');
-    const data = await res.json();
-    setConnStatus(
-      data.connected
-        ? `Connected to CJ API 2.0 (Token expires: ${data.expiresAt ? new Date(data.expiresAt).toLocaleDateString() : 'Active'})`
-        : `Not connected: ${data.error || 'Missing CJ_API_KEY'}`
-    );
+    try {
+      const res = await apiFetch('/api/cj/test');
+      const data = await res.json();
+      setConnStatus(
+        data.connected
+          ? `Connected to CJ API 2.0 (Token expires: ${data.expiresAt ? new Date(data.expiresAt).toLocaleDateString() : 'Active'})`
+          : `Not connected: ${data.error || 'Missing CJ_API_KEY or NEXT_PUBLIC_API_URL'}`
+      );
+    } catch {
+      setConnStatus('Cannot reach backend API. Deploy backend/ and set NEXT_PUBLIC_API_URL on Vercel.');
+    }
   };
 
   const handleSearch = async (e: React.FormEvent) => {

@@ -21,6 +21,7 @@ export default async function HomePage() {
         bestSellers={bestRes.products}
         newArrivals={newRes.products}
         dbConnected={trendingRes.dbConnected}
+        dbError={trendingRes.dbError}
       />
     </StoreShell>
   );

@@ -58,12 +58,14 @@ export function HomepageClient({
   bestSellers,
   newArrivals,
   dbConnected,
+  dbError,
 }: {
   categories: Category[];
   trending: Product[];
   bestSellers: Product[];
   newArrivals: Product[];
   dbConnected: boolean;
+  dbError?: string;
 }) {
   const [email, setEmail] = useState('');
   const [subState, setSubState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
@@ -222,7 +224,7 @@ export function HomepageClient({
               ))}
             </div>
           ) : (
-            <EmptyCatalogState dbConnected={dbConnected} />
+            <EmptyCatalogState dbConnected={dbConnected} dbError={dbError} />
           )}
         </div>
       </section>

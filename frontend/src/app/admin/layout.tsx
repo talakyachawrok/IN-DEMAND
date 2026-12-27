@@ -23,8 +23,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </p>
           <div className="rounded-xl bg-brand-ink p-4 text-xs text-gray-200 font-mono overflow-x-auto">
             NEXT_PUBLIC_SUPABASE_URL=...<br />
-            NEXT_PUBLIC_SUPABASE_ANON_KEY=...<br />
-            SUPABASE_SERVICE_ROLE_KEY=...
+            NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...
           </div>
           <Link href="/" className="btn-primary">Return to Storefront</Link>
         </div>

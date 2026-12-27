@@ -12,6 +12,7 @@ export function ProductListingClient({
   initialProducts,
   categories,
   dbConnected,
+  dbError,
   activeCategorySlug,
 }: {
   title: string;
@@ -19,6 +20,7 @@ export function ProductListingClient({
   initialProducts: Product[];
   categories: Category[];
   dbConnected: boolean;
+  dbError?: string;
   activeCategorySlug?: string;
 }) {
   const [search, setSearch] = useState('');
@@ -152,7 +154,7 @@ export function ProductListingClient({
           ))}
         </div>
       ) : (
-        <EmptyCatalogState dbConnected={dbConnected} />
+        <EmptyCatalogState dbConnected={dbConnected} dbError={dbError} />
       )}
     </div>
   );
