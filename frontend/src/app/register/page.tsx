@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { UserPlus, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { StoreShell } from '@/components/layout/StoreShell';
 import { createClient } from '@/lib/supabase/client';
+import { getAuthCallbackUrl } from '@/lib/site-url';
 
 export default function RegisterPage() {
   const [fullName, setFullName] = useState('');
@@ -23,7 +24,10 @@ export default function RegisterPage() {
       const { error: signErr } = await supabase.auth.signUp({
         email,
         password,
-        options: { data: { full_name: fullName } },
+        options: {
+          data: { full_name: fullName },
+          emailRedirectTo: getAuthCallbackUrl('/account'),
+        },
       });
       if (signErr) throw signErr;
       setDone(true);

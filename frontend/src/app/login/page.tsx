@@ -6,15 +6,21 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { Lock, AlertCircle } from 'lucide-react';
 import { StoreShell } from '@/components/layout/StoreShell';
 import { createClient } from '@/lib/supabase/client';
+import { getAuthCallbackUrl, sanitizeNextPath } from '@/lib/site-url';
 
 function LoginInner() {
   const router = useRouter();
   const sp = useSearchParams();
-  const next = sp.get('next') || '/account';
+  const next = sanitizeNextPath(sp.get('next'), '/account');
+  const callbackError = sp.get('error');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState(
+    callbackError === 'auth_callback_failed'
+      ? 'The confirmation or reset link is invalid or has expired. Please request a new one.'
+      : ''
+  );
   const [resetSent, setResetSent] = useState(false);
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -39,7 +45,7 @@ function LoginInner() {
     try {
       const supabase = createClient();
       const { error: resetErr } = await supabase.auth.resetPasswordForEmail(email, {
-        redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
+        redirectTo: getAuthCallbackUrl('/reset-password'),
       });
       if (resetErr) throw resetErr;
       setResetSent(true);
